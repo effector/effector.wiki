@@ -7,7 +7,7 @@ This is a glossary of the core terms in Effector, along with their type signatur
 ## Event
 
 ```js
-declare export class Event<E> {
+class Event<E> {
  (payload: E): E;
  watch(watcher: (payload: E) => any): Subscription;
  map<T>(fn: (_: E) => T): Event<T>;
@@ -21,18 +21,40 @@ declare export class Event<E> {
 }
 ```
 
-### Creator
+## Effect
 
 ```js
-declare export function createEvent<E>(eventName?: string): Event<E>
+class Effect<Params, Done, Fail = Error> {
+ (
+  payload: Params,
+ ): {
+  done(): Promise<{params: Params, result: Done}>,
+  fail(): Promise<{params: Params, error: Fail}>,
+  promise(): Promise<Done>,
+ };
+ done: Event<{params: Params, result: Done}>;
+ fail: Event<{params: Params, error: Fail}>;
+ use: {
+  (asyncFunction: (params: Params) => Promise<Done>): void,
+  getCurrent(): (params: Params) => Promise<Done>,
+ };
+ watch(watcher: (payload: Params) => any): Subscription;
+ prepend<Before>(fn: (_: Before) => Params): Event<Before>;
+ subscribe(subscriber: Subscriber<Params>): Subscription;
+ to<T>(
+  store: Store<T>,
+  reducer: (state: T, payload: Params) => T
+ ): Subscription;
+ to(store: Store<Params>, _: void): Subscription;
+ epic<T>(fn: (_: Stream<Params>) => Stream<T>): Event<T>;
+ getType(): string;
+}
 ```
-
-## Effect
 
 ## Domain
 
 ```js
-declare export class Domain {
+class Domain {
  event<Payload>(name?: string): Event<Payload>;
  effect<Params, Done, Fail>(name?: string): Effect<Params, Done, Fail>;
  store<State>(defaultState: State): Store<State>;
