@@ -80,18 +80,12 @@ type Effect<Params, Done, Fail = Error> = {
 ## Store
 
 ```js
-function createStore<State>(defaultState: State): Store<State>;
-
-function createStoreObject<
- State: {[key: string]: Store<any> | any},
->(
- obj: State,
-): Store<
- $ObjMap<
-  State,
-  <S>(field: Store<S> | S) => S,
- >,
->
+function createStore<State>(defaultState: State): Store<State>
+```
+```js
+function createStoreObject<State: {[key: string]: Store<any> | any}>(
+  obj: State
+): Store<$ObjMap<State, <S>(field: Store<S> | S) => S>>
 ```
 
 - [`createStore(defaultStore)`]() creates new store
