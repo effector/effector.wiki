@@ -18,8 +18,8 @@ class Event<E> {
 }
 ```
 
-- [`(payload)`]()
-- [`watch(watcher)`]()
+- [`(payload)`]() calls `Event` with payload
+- [`watch(watcher)`]() listens to this event and calls [`watcher`](#Watcher) whenever event called
 - [`map(fn)`]()
 - [`filter(fn)`]()
 - [`prepend(fn)`]()
