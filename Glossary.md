@@ -25,7 +25,7 @@ type Event<E> = {
 - [`(payload)`]() calls `Event` with payload
 - [`watch(watcher)`]() listens to this event and calls [`watcher`](#watcher)
 - [`filter(fn)`]()
-- [`prepend(fn)`]()
+- [`prepend(fn)`]() creates new event that preprocesses payload before calling original event
 - [`to(store, reducer)`]()
 - [`to(store)`]()
 - [`getType()`]() returns event name
@@ -72,7 +72,7 @@ type Effect<Params, Done, Fail = Error> = {
   - [`promise()`]() returns promise with both `done` (as resolved promise) and `fail` (as rejected promise) events
 - [`use(asyncFunction)`]() injects async function into effect (can be called multiple times)
 - [`watch(watcher)`]() listens to this effect and calls [`watcher`](#watcher)
-- [`prepend(fn)`]()
+- [`prepend(fn)`]() creates new effect that preprocesses payload before calling original event
 - [`to(store, reducer)`]()
 - [`to(store)`]()
 - [`getType()`]() returns effect name
@@ -122,8 +122,8 @@ type Store<State> = {
 - [`map(fn)`]() creates computed store from previous state
 - [`on(event, handler)`]() calls [`reducer`](#reducer) on store when event occurs
 - [`watch(event, watcher)`]() calls [`watcher`](#watcher) when event occurs
-- [`thru(fn)`]()
-- [`displayName`]() used for debug
+- [`thru(fn)`]() calls function with this store
+- [`displayName`]() is used for debug
 
 ## Domain
 
