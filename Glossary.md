@@ -116,12 +116,12 @@ type Store<State> = {
 }
 ```
 
-- [`reset(event)`]()
-- [`getState()`]()
+- [`reset(event)`]() resets state to default when event occurs
+- [`getState()`]() returns current state
 - [`withProps(fn)`]()
-- [`map(fn)`]()
-- [`on(event, handler)`]()
-- [`watch(event, watcher)`]()
+- [`map(fn)`]() creates computed store from previous state
+- [`on(event, handler)`]() calls [`reducer`](#reducer) on store when event occurs
+- [`watch(event, watcher)`]() calls [`watcher`](#watcher) when event occurs
 - [`thru(fn)`]()
 - [`displayName`]() used for debug
 
@@ -154,12 +154,16 @@ type StoreReducer<State, E> = (state: S, payload: E) => State | void
 type EventOrEffectReducer<T, E> = (state: T, payload: E) => T
 ```
 
+*Reducer* calculates a new state given the previous state and an event.
+
 ## Watcher
 
 ```typescript
 type EventOrEffectWatcher<Params> = (payload: Params) => any
 type StoreWatcher<State, E> = (state: State, payload: E, type: string) => any
 ```
+
+*Watcher* is used for __side effects__
 
 ## Subscription
 
