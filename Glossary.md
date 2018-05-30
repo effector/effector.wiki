@@ -28,7 +28,7 @@ type Event<E> = {
 - [`prepend(fn)`]()
 - [`to(store, reducer)`]()
 - [`to(store)`]()
-- [`getType()`]()
+- [`getType()`]() returns event name
 
 ## Effect
 
@@ -75,7 +75,7 @@ type Effect<Params, Done, Fail = Error> = {
 - [`prepend(fn)`]()
 - [`to(store, reducer)`]()
 - [`to(store)`]()
-- [`getType()`]()
+- [`getType()`]() returns effect name
 
 ## Store
 
@@ -129,7 +129,7 @@ type Store<State> = {
 - [`on(event, handler)`]()
 - [`watch(event, watcher)`]()
 - [`thru(fn)`]()
-- [`displayName`]()
+- [`displayName`]() used for debug
 
 ## Domain
 
