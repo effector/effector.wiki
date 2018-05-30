@@ -69,9 +69,12 @@ type Effect<Params, Done, Fail = Error> = {
 }
 ```
 
-- [`(payload)`]()
+- [`(payload)`]() calls `Effect` with payload
+  - [`done()`] returns promise with `done` event (doesn't resolve if effect have `fail` state)
+  - [`fail()`] returns promise with `fail` event (doesn't resolve if effect have `done` state)
+  - [`promise()`] returns promise with both `done` (as resolved promise) and `fail` (as rejected promise) events
 - [`use(asyncFunction)`]()
-- [`watch(watcher)`]()
+- [`watch(watcher)`]() listens to this effect and calls [`watcher`](#watcher)
 - [`prepend(fn)`]()
 - [`subscribe(subscriber)`]()
 - [`to(store, reducer)`]()
