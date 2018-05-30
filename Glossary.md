@@ -25,13 +25,17 @@ class Store<State> {
   watcher: (state: State, payload: E, type: string) => any,
  ): Subscription;
  thru<U>(fn: (store: Store<State>) => U): U;
- epic<T, S>(
-  event: Event<T> | Effect<T, any, any>,
-  fn: (event$: Stream<T>, store$: Stream<State>) => Stream<S>,
- ): void;
  displayName?: string;
 }
 ```
+
+- [`reset(event)`]()
+- [`getState()`]()
+- [`withProps(fn)`]()
+- [`map(fn)`]()
+- [`on(event, handler)`]()
+- [`watch(event, watcher)`]()
+- [`thru(event, watcher)`]()
 
 ## Event
 
