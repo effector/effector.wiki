@@ -4,13 +4,13 @@ This is a glossary of the core terms in Effector, along with their type signatur
 
 ## Event
 
-```js
+```typescript
 function createEvent<E>(eventName?: string): Event<E>;
 ```
 
 - [`createEvent(eventName)`]() creates event in root domain
 
-```js
+```typescript
 type Event<E> = {
  (payload: E): E;
  watch(watcher: (payload: E) => any): Subscription;
@@ -32,7 +32,7 @@ type Event<E> = {
 
 ## Effect
 
-```js
+```typescript
 function createEffect<Params, Done, Fail>(
  effectName?: string,
 ): Effect<Params, Done, Fail>;
@@ -40,7 +40,7 @@ function createEffect<Params, Done, Fail>(
 
 - [`createEffect(effectName)`]() creates effect in root domain
 
-```js
+```typescript
 type Effect<Params, Done, Fail = Error> = {
  (
   payload: Params,
@@ -79,10 +79,10 @@ type Effect<Params, Done, Fail = Error> = {
 
 ## Store
 
-```js
+```typescript
 function createStore<State>(defaultState: State): Store<State>
 ```
-```js
+```typescript
 function createStoreObject<State: {[key: string]: Store<any> | any}>(
   obj: State
 ): Store<$ObjMap<State, <S>(field: Store<S> | S) => S>>
@@ -91,7 +91,7 @@ function createStoreObject<State: {[key: string]: Store<any> | any}>(
 - [`createStore(defaultStore)`]() creates new store
 - [`createStoreObject(obj)`]() combines multiple stores into one
 
-```js
+```typescript
 type Store<State> = {
  reset(event: Event<any> | Effect<any, any, any>): this;
  getState(): State;
@@ -127,13 +127,13 @@ type Store<State> = {
 
 ## Domain
 
-```js
+```typescript
 function createDomain(domainName?: string): Domain;
 ```
 
 - [`createDomain(domainName)`]() creates new domain
 
-```js
+```typescript
 type Domain = {
  event<Payload>(name?: string): Event<Payload>;
  effect<Params, Done, Fail>(name?: string): Effect<Params, Done, Fail>;
@@ -149,21 +149,21 @@ type Domain = {
 
 ## Reducer
 
-```js
+```typescript
 type StoreReducer<State, E> = (state: S, payload: E) => State | void
 type EventOrEffectReducer<T, E> = (state: T, payload: E) => T
 ```
 
 ## Watcher
 
-```js
+```typescript
 type EventOrEffectWatcher<Params> = (payload: Params) => any
 type StoreWatcher<State, E> = (state: State, payload: E, type: string) => any
 ```
 
 ## Subscription
 
-```js
+```typescript
 type Subscription = {
  (): void,
  unsubscribe(): void,
