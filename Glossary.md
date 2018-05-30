@@ -35,7 +35,8 @@ class Store<State> {
 - [`map(fn)`]()
 - [`on(event, handler)`]()
 - [`watch(event, watcher)`]()
-- [`thru(event, watcher)`]()
+- [`thru(fn)`]()
+- [`displayName`]()
 
 ## Event
 
@@ -48,11 +49,20 @@ class Event<E> {
  prepend<Before>(fn: (_: Before) => E): Event<Before>;
  subscribe(subscriber: Subscriber<E>): Subscription;
  to<T>(store: Store<T>, reducer: (state: T, payload: E) => T): Subscription;
- to(store: Store<E>, _: void): Subscription;
+ to(store: Store<E>): Subscription;
  getType(): string;
- epic<T>(fn: (_: Stream<E>) => Stream<T>): Event<T>;
 }
 ```
+
+- [`(payload)`]()
+- [`watch(watcher)`]()
+- [`map(fn)`]()
+- [`filter(fn)`]()
+- [`prepend(fn)`]()
+- [`subscribe(subscriber)`]()
+- [`to(store, reducer)`]()
+- [`to(store)`]()
+- [`getType()`]()
 
 ## Effect
 
@@ -78,11 +88,19 @@ class Effect<Params, Done, Fail = Error> {
   store: Store<T>,
   reducer: (state: T, payload: Params) => T
  ): Subscription;
- to(store: Store<Params>, _: void): Subscription;
- epic<T>(fn: (_: Stream<Params>) => Stream<T>): Event<T>;
+ to(store: Store<Params>): Subscription;
  getType(): string;
 }
 ```
+
+- [`(payload)`]()
+- [`use(asyncFunction)`]()
+- [`watch(watcher)`]()
+- [`prepend(fn)`]()
+- [`subscribe(subscriber)`]()
+- [`to(store, reducer)`]()
+- [`to(store)`]()
+- [`getType()`]()
 
 ## Domain
 
@@ -101,3 +119,14 @@ class Domain {
 - [`domain(name)`]() creates nested domain.
 
 ## Reducer
+
+```js
+type Reducer<S, P> = (state: S, payload: P) => S
+```
+
+## Watcher
+
+```js
+type EventOrEffectWatcher<Params> = (payload: Params) => any
+type StoreWatcher<State, E> = (state: State, payload: E, type: string) => any
+```
