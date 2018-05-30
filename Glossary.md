@@ -16,7 +16,6 @@ type Event<E> = {
  watch(watcher: (payload: E) => any): Subscription;
  filter<T>(fn: (_: E) => T | void): Event<T>;
  prepend<Before>(fn: (_: Before) => E): Event<Before>;
- subscribe(subscriber: Subscriber<E>): Subscription;
  to<T>(store: Store<T>, reducer: (state: T, payload: E) => T): Subscription;
  to(store: Store<E>): Subscription;
  getType(): string;
@@ -27,7 +26,6 @@ type Event<E> = {
 - [`watch(watcher)`]() listens to this event and calls [`watcher`](#watcher)
 - [`filter(fn)`]()
 - [`prepend(fn)`]()
-- [`subscribe(subscriber)`]()
 - [`to(store, reducer)`]()
 - [`to(store)`]()
 - [`getType()`]()
@@ -59,7 +57,6 @@ type Effect<Params, Done, Fail = Error> = {
  };
  watch(watcher: (payload: Params) => any): Subscription;
  prepend<Before>(fn: (_: Before) => Params): Event<Before>;
- subscribe(subscriber: Subscriber<Params>): Subscription;
  to<T>(
   store: Store<T>,
   reducer: (state: T, payload: Params) => T
@@ -73,10 +70,9 @@ type Effect<Params, Done, Fail = Error> = {
   - [`done()`]() returns promise with `done` event (doesn't resolve if effect have `fail` state)
   - [`fail()`]() returns promise with `fail` event (doesn't resolve if effect have `done` state)
   - [`promise()`]() returns promise with both `done` (as resolved promise) and `fail` (as rejected promise) events
-- [`use(asyncFunction)`]()
+- [`use(asyncFunction)`]() injects async function into effect (can be called multiple times)
 - [`watch(watcher)`]() listens to this effect and calls [`watcher`](#watcher)
 - [`prepend(fn)`]()
-- [`subscribe(subscriber)`]()
 - [`to(store, reducer)`]()
 - [`to(store)`]()
 - [`getType()`]()
