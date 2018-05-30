@@ -8,7 +8,6 @@ This is a glossary of the core terms in Effector, along with their type signatur
 class Event<E> {
  (payload: E): E;
  watch(watcher: (payload: E) => any): Subscription;
- map<T>(fn: (_: E) => T): Event<T>;
  filter<T>(fn: (_: E) => T | void): Event<T>;
  prepend<Before>(fn: (_: Before) => E): Event<Before>;
  subscribe(subscriber: Subscriber<E>): Subscription;
@@ -19,8 +18,7 @@ class Event<E> {
 ```
 
 - [`(payload)`]() calls `Event` with payload
-- [`watch(watcher)`]() listens to this event and calls [watcher](#watcher) whenever event called
-- [`map(fn)`]()
+- [`watch(watcher)`]() listens to this event and calls [`watcher`](#watcher) whenever event called
 - [`filter(fn)`]()
 - [`prepend(fn)`]()
 - [`subscribe(subscriber)`]()
