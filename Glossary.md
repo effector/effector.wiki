@@ -4,6 +4,10 @@ This is a glossary of the core terms in Effector, along with their type signatur
 
 ## Event
 
+```function createEvent<E>(eventName?: string): Event<E>```
+
+- [`createEvent(eventName)`] creates event in root domain
+
 ```js
 class Event<E> {
  (payload: E): E;
