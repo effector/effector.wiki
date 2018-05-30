@@ -11,7 +11,7 @@ function createEvent<E>(eventName?: string): Event<E>;
 - [`createEvent(eventName)`]() creates event in root domain
 
 ```js
-class Event<E> {
+type Event<E> = {
  (payload: E): E;
  watch(watcher: (payload: E) => any): Subscription;
  filter<T>(fn: (_: E) => T | void): Event<T>;
@@ -35,7 +35,15 @@ class Event<E> {
 ## Effect
 
 ```js
-class Effect<Params, Done, Fail = Error> {
+function createEffect<Params, Done, Fail>(
+ effectName?: string,
+): Effect<Params, Done, Fail>;
+```
+
+- [`createEffect(effectName)`]() creates effect in root domain
+
+```js
+type Effect<Params, Done, Fail = Error> = {
  (
   payload: Params,
  ): {
@@ -73,7 +81,25 @@ class Effect<Params, Done, Fail = Error> {
 ## Store
 
 ```js
-class Store<State> {
+function createStore<State>(defaultState: State): Store<State>;
+
+function createStoreObject<
+ State: {[key: string]: Store<any> | any},
+>(
+ obj: State,
+): Store<
+ $ObjMap<
+  State,
+  <S>(field: Store<S> | S) => S,
+ >,
+>
+```
+
+- [`createStore(defaultStore)`]() creates new store
+- [`createStoreObject(obj)`]() combines multiple stores into one
+
+```js
+type Store<State> = {
  reset(event: Event<any> | Effect<any, any, any>): this;
  getState(): State;
  withProps<Props, R>(
@@ -109,7 +135,13 @@ class Store<State> {
 ## Domain
 
 ```js
-class Domain {
+function createDomain(domainName?: string): Domain;
+```
+
+- [`createDomain(domainName)`]() creates new domain
+
+```js
+type Domain = {
  event<Payload>(name?: string): Event<Payload>;
  effect<Params, Done, Fail>(name?: string): Effect<Params, Done, Fail>;
  store<State>(defaultState: State): Store<State>;
