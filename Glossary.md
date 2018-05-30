@@ -4,6 +4,35 @@ This is a glossary of the core terms in Effector, along with their type signatur
 
 ## Store
 
+```js
+class Store<State> {
+ reset(event: Event<any> | Effect<any, any, any>): this;
+ getState(): State;
+ withProps<Props, R>(
+  fn: (state: State, props: Props) => R,
+ ): (props: Props) => R;
+ map<T>(fn: (_: State) => T): Store<T>;
+ on<E>(
+  event: Event<E> | Effect<E, any, any>,
+  handler: (state: State, payload: E) => State | void,
+ ): this;
+ watch<E>(
+  watcher: (state: State, payload: E, type: string) => any,
+  _: void,
+ ): Subscription;
+ watch<E>(
+  event: Event<E> | Effect<E, any, any>,
+  watcher: (state: State, payload: E, type: string) => any,
+ ): Subscription;
+ thru<U>(fn: (store: Store<State>) => U): U;
+ epic<T, S>(
+  event: Event<T> | Effect<T, any, any>,
+  fn: (event$: Stream<T>, store$: Stream<State>) => Stream<S>,
+ ): void;
+ displayName?: string;
+}
+```
+
 ## Event
 
 ```js
