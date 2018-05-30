@@ -2,42 +2,6 @@
 
 This is a glossary of the core terms in Effector, along with their type signatures. The types are documented using [Flow notation](http://flowtype.org/docs/quick-reference.html).
 
-## Store
-
-```js
-class Store<State> {
- reset(event: Event<any> | Effect<any, any, any>): this;
- getState(): State;
- withProps<Props, R>(
-  fn: (state: State, props: Props) => R,
- ): (props: Props) => R;
- map<T>(fn: (_: State) => T): Store<T>;
- on<E>(
-  event: Event<E> | Effect<E, any, any>,
-  handler: (state: State, payload: E) => State | void,
- ): this;
- watch<E>(
-  watcher: (state: State, payload: E, type: string) => any,
-  _: void,
- ): Subscription;
- watch<E>(
-  event: Event<E> | Effect<E, any, any>,
-  watcher: (state: State, payload: E, type: string) => any,
- ): Subscription;
- thru<U>(fn: (store: Store<State>) => U): U;
- displayName?: string;
-}
-```
-
-- [`reset(event)`]()
-- [`getState()`]()
-- [`withProps(fn)`]()
-- [`map(fn)`]()
-- [`on(event, handler)`]()
-- [`watch(event, watcher)`]()
-- [`thru(fn)`]()
-- [`displayName`]()
-
 ## Event
 
 ```js
@@ -101,6 +65,42 @@ class Effect<Params, Done, Fail = Error> {
 - [`to(store, reducer)`]()
 - [`to(store)`]()
 - [`getType()`]()
+
+## Store
+
+```js
+class Store<State> {
+ reset(event: Event<any> | Effect<any, any, any>): this;
+ getState(): State;
+ withProps<Props, R>(
+  fn: (state: State, props: Props) => R,
+ ): (props: Props) => R;
+ map<T>(fn: (_: State) => T): Store<T>;
+ on<E>(
+  event: Event<E> | Effect<E, any, any>,
+  handler: (state: State, payload: E) => State | void,
+ ): this;
+ watch<E>(
+  watcher: (state: State, payload: E, type: string) => any,
+  _: void,
+ ): Subscription;
+ watch<E>(
+  event: Event<E> | Effect<E, any, any>,
+  watcher: (state: State, payload: E, type: string) => any,
+ ): Subscription;
+ thru<U>(fn: (store: Store<State>) => U): U;
+ displayName?: string;
+}
+```
+
+- [`reset(event)`]()
+- [`getState()`]()
+- [`withProps(fn)`]()
+- [`map(fn)`]()
+- [`on(event, handler)`]()
+- [`watch(event, watcher)`]()
+- [`thru(fn)`]()
+- [`displayName`]()
 
 ## Domain
 
