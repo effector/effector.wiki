@@ -129,3 +129,12 @@ type EventOrEffectReducer<T, E> = (state: T, payload: E) => T
 type EventOrEffectWatcher<Params> = (payload: Params) => any
 type StoreWatcher<State, E> = (state: State, payload: E, type: string) => any
 ```
+
+## Subscription
+
+```js
+type Subscription = {
+ (): void,
+ unsubscribe(): void,
+}
+```
