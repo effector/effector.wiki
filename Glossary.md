@@ -121,7 +121,8 @@ class Domain {
 ## Reducer
 
 ```js
-type Reducer<S, P> = (state: S, payload: P) => S
+type StoreReducer<State, E> = (state: S, payload: E) => State | void
+type EventOrEffectReducer<T, E> = (state: T, payload: E) => T
 ```
 
 ## Watcher
