@@ -135,6 +135,10 @@ function createDomain(domainName?: string): Domain;
 
 ```typescript
 type Domain = {
+ onCreateEvent(hook: (newEvent: Event<any>) => any): Subscription;
+ onCreateEffect(hook: (newEffect: Effect<any, any, any>) => any): Subscription;
+ onCreateStore(hook: (newStore: Store<any>) => any): Subscription;
+ onCreateDomain(hook: (newDomain: Domain) => any): Subscription;
  event<Payload>(name?: string): Event<Payload>;
  effect<Params, Done, Fail>(name?: string): Effect<Params, Done, Fail>;
  store<State>(defaultState: State): Store<State>;
@@ -142,8 +146,12 @@ type Domain = {
 }
 ```
 
-- [`event(name)`]() is the function that creates Event described above.
-- [`effect(name)`]() is the function that creates Effect described above.
+- [`onCreateEvent(hook)`]() calls hook when nested [`Event`](#event) created
+- [`onCreateEffect(hook)`]() calls hook when nested [`Effect`](#effect) created
+- [`onCreateStore(hook)`]() calls hook when nested [`Store`](#store) created
+- [`onCreateDomain(hook)`]() calls hook when nested `Domain` created
+- [`event(name)`]() is the function that creates [`Event`](#event) described above.
+- [`effect(name)`]() is the function that creates [`Effect`](#effect) described above.
 - [`store(defaultState)`]() is the function that creates Store described above.
 - [`domain(name)`]() creates nested domain.
 
