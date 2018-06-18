@@ -38,7 +38,7 @@ function createEffect<Params, Done, Fail>(
 ): Effect<Params, Done, Fail>;
 ```
 
-- [`createEffect(effectName)`]() creates effect in root domain
+- [`createEffect(effectName)`]() creates effect
 
 ```typescript
 type Effect<Params, Done, Fail = Error> = {
