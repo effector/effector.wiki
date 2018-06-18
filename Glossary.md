@@ -32,6 +32,13 @@ type Event<E> = {
 
 ## Effect
 
+*Effect* is a container for async function. 
+It can be safely used in place of the original async function.
+Two requrements for function:
+
+- __Should__ be async
+- __Should__ have zero or one argument
+
 ```typescript
 function createEffect<Params, Done, Fail>(
  effectName?: string,
