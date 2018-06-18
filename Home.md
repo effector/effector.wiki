@@ -1,1 +1,1 @@
-Welcome to the effector wiki!
+[Go to glossary page](https://github.com/zerobias/effector/wiki/Glossary)
