@@ -4,6 +4,8 @@ This is a glossary of the core terms in Effector, along with their type signatur
 
 ## Event
 
+*Event* is an intention to change state.
+
 ```typescript
 function createEvent<E>(eventName?: string): Event<E>;
 ```
