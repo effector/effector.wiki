@@ -86,6 +86,9 @@ type Effect<Params, Done, Fail = Error> = {
 
 ## Store
 
+*Store* is an object that holds the state tree.
+There can be multiple stores.
+
 ```typescript
 function createStore<State>(defaultState: State): Store<State>
 ```
@@ -133,6 +136,8 @@ type Store<State> = {
 - [`displayName`]() is used for debug
 
 ## Domain
+
+*Domain* is a namespace for your events, stores and effects.
 
 ```typescript
 function createDomain(domainName?: string): Domain;
