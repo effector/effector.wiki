@@ -1,1 +1,1 @@
-Test
+* [Glossary](https://github.com/zerobias/effector/wiki/Glossary)
