@@ -19,7 +19,7 @@
 
 ### Top-Level Exports
 
-- `createStoreConsumer(store)`
+- [`createStoreConsumer(store)`](https://github.com/zerobias/effector/wiki/createStoreConsumer)
 - [`createComponent(store, render)`](https://github.com/zerobias/effector/wiki/createComponent)
 - [`createGate(name?)`](https://github.com/zerobias/effector/wiki/createGate)
 
