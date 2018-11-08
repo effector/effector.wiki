@@ -1,1 +1,1 @@
-* [Glossary](https://github.com/zerobias/effector/wiki/Glossary)
+* **[Glossary](https://github.com/zerobias/effector/wiki/Glossary)**
