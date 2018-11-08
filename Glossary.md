@@ -37,6 +37,7 @@ type Event<E> = {
 ## Future
 
 *Future* is a container for async value.
+
 It is basically `Promise` with additional methods
 
 ```typescript
@@ -53,8 +54,11 @@ class Future<Params, Done, Fail> extends Promise<Done> {
 ## Effect
 
 *Effect* is a container for async function. 
+
 It can be safely used in place of the original async function.
+
 It returns [`Future`](#Future)
+
 Two requirements for function:
 
 - __Should__ be async
