@@ -63,9 +63,8 @@ It can be safely used in place of the original async function.
 
 It returns [`Future`](#Future)
 
-Two requirements for function:
+The only requirement for function:
 
-- __Should__ be async
 - __Should__ have zero or one argument
 
 ```typescript
