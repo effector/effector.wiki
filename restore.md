@@ -1,4 +1,3 @@
-# `restore`
 
 ```typescript
 export function restore<Done>(
