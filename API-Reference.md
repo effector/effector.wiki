@@ -20,5 +20,5 @@
 ### Top-Level Exports
 
 - `createStoreConsumer(store)`
-- `createComponent(store, comp: (Props, State) => React.Node)`
+- [`createComponent(store, render)`](https://github.com/zerobias/effector/wiki/createComponent)
 - `createGate(name?)`
