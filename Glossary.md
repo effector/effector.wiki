@@ -51,6 +51,10 @@ class Future<Params, Done, Fail> extends Promise<Done> {
 }
 ```
 
+- [`done()`]() returns promise with `done` event (doesn't resolve if effect have `fail` state)
+- [`fail()`]() returns promise with `fail` event (doesn't resolve if effect have `done` state)
+- [`promise()`]() returns promise with both `done` (as resolved promise) and `fail` (as rejected promise) events
+
 ## Effect
 
 *Effect* is a container for async function. 
@@ -95,9 +99,6 @@ type Effect<Params, Done, Fail = Error> = {
 ```
 
 - [`(payload)`]() calls `Effect` with payload
-  - [`done()`]() returns promise with `done` event (doesn't resolve if effect have `fail` state)
-  - [`fail()`]() returns promise with `fail` event (doesn't resolve if effect have `done` state)
-  - [`promise()`]() returns promise with both `done` (as resolved promise) and `fail` (as rejected promise) events
 - [`use(asyncFunction)`]() injects async function into effect (can be called multiple times)
 - [`watch(watcher)`]() listens to this effect and calls [`watcher`](#watcher)
 - [`prepend(fn)`]() creates new effect that preprocesses payload before calling original event
