@@ -11,9 +11,9 @@
 - [`createStore(defaultState)`](https://github.com/zerobias/effector/wiki/Glossary#store)
 - `createStoreObject({storeA, storeB})`
 - `createApi(store, api)`
-- `restore(event, defaultState)`
-- `restore(effect, defaultState)`
-- `restore(obj)`
+- [`restore(event, defaultState)`](https://github.com/zerobias/effector/wiki/restore)
+- [`restore(effect, defaultState)`](https://github.com/zerobias/effector/wiki/restore)
+- [`restore(obj)`](https://github.com/zerobias/effector/wiki/restore)
 
 ## effector-react
 
