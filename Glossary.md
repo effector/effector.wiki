@@ -34,11 +34,28 @@ type Event<E> = {
 - [`to(store)`]()
 - [`getType()`]() returns event name
 
+## Future
+
+*Future* is a container for async value.
+It is basically `Promise` with additional methods
+
+```typescript
+class Future<Params, Done, Fail> extends Promise<Done> {
+ args: Params;
+ done(): Promise<{params: Params, result: Done}>;
+ fail(): Promise<{params: Params, error: Fail}>;
+ anyway(): Promise<void>;
+ promise(): Promise<Done>;
+ cache(): Done | void;
+}
+```
+
 ## Effect
 
 *Effect* is a container for async function. 
 It can be safely used in place of the original async function.
-Two requrements for function:
+It returns [`Future`](#Future)
+Two requirements for function:
 
 - __Should__ be async
 - __Should__ have zero or one argument
@@ -55,11 +72,7 @@ function createEffect<Params, Done, Fail>(
 type Effect<Params, Done, Fail = Error> = {
  (
   payload: Params,
- ): {
-  done(): Promise<{params: Params, result: Done}>,
-  fail(): Promise<{params: Params, error: Fail}>,
-  promise(): Promise<Done>,
- };
+ ): Future<Params, Done, Fail>;
  done: Event<{params: Params, result: Done}>;
  fail: Event<{params: Params, error: Fail}>;
  use: {
