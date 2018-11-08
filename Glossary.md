@@ -16,8 +16,9 @@ function createEvent<E>(eventName?: string): Event<E>;
 type Event<E> = {
  (payload: E): E;
  watch(watcher: (payload: E) => any): Subscription;
- filter<T>(fn: (_: E) => T | void): Event<T>;
- prepend<Before>(fn: (_: Before) => E): Event<Before>;
+ map<T>(fn: (payload: E) => T): Event<T>;
+ filter<T>(fn: (payload: E) => T | void): Event<T>;
+ prepend<Before>(fn: (params: Before) => E): Event<Before>;
  to<T>(store: Store<T>, reducer: (state: T, payload: E) => T): Subscription;
  to(store: Store<E>): Subscription;
  getType(): string;
@@ -26,6 +27,7 @@ type Event<E> = {
 
 - [`(payload)`]() calls `Event` with payload
 - [`watch(watcher)`]() listens to this event and calls [`watcher`](#watcher)
+- [`map(fn)`]()
 - [`filter(fn)`]()
 - [`prepend(fn)`]() creates new event that preprocesses payload before calling original event
 - [`to(store, reducer)`]()
