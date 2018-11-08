@@ -1,7 +1,8 @@
 # `Gate<Props>`
 
-_Gate_ is a hook to React rendering
-It allows you to send props back to effector context (store)
+_Gate_ is a hook to React rendering.
+
+It allows you to send props back to effector context (store).
 
 ```typescript
 class Gate<Props = {}> extends React.Component<Props, any> {
