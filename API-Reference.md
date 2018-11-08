@@ -1,5 +1,7 @@
 # API Reference
 
+## effector
+
 ### Top-Level Exports 
 
 - combine
@@ -13,3 +15,11 @@
 - restoreEvent
 - restoreEffect
 - restoreObject
+
+## effector-react
+
+### Top-Level Exports
+
+- createStoreConsumer
+- createComponent
+- createGate
