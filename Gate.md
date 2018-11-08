@@ -2,7 +2,7 @@
 
 _Gate_ is a hook to React rendering.
 
-It allows you to send props back to effector context (store).
+It allows you to send props back to effector context (store).<br>
 To create it use [`createGate`](https://github.com/zerobias/effector/wiki/createGate) function.
 
 ```typescript
@@ -18,3 +18,18 @@ class Gate<Props = {}> extends React.Component<Props, any> {
  childGate<Next>(childName?: string): Gate<Next>,
 }
 ```
+
+### Gate Methods
+
+- [childGate](#childGate)
+
+### Gate Properties
+
+- isOpen
+- isTerminated
+- open
+- close
+- status
+- destructor
+- current
+- state
