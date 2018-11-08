@@ -5,7 +5,7 @@ function createGate<Props>(name?: string): Gate<Props>
 ```
 
 ```typescript
-type Gate<Props = {||}> = Class<Component<Props, any>> & {
+class Gate<Props = {}> extends React.Component<Props, any> {
  isOpen: boolean,
  isTerminated: boolean,
  open: Event<void>,
