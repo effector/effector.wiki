@@ -5,10 +5,10 @@
 ### Top-Level Exports 
 
 - `combine(...stores, f)`
-- `createDomain(name?)`
-- `createEvent(name?)`
-- `createEffect(name?)`
-- `createStore(defaultState)`
+- [`createDomain(name?)`](https://github.com/zerobias/effector/wiki/Glossary#domain)
+- [`createEvent(name?)`](https://github.com/zerobias/effector/wiki/Glossary#event)
+- [`createEffect(name?)`](https://github.com/zerobias/effector/wiki/Glossary#effect)
+- [`createStore(defaultState)`](https://github.com/zerobias/effector/wiki/Glossary#store))
 - `createStoreObject({storeA, storeB})`
 - `createApi(store, api)`
 - `restore(event, defaultState)`
