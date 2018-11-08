@@ -1,4 +1,4 @@
-# restore
+# `restore`
 
 Creates a [store](https://github.com/zerobias/effector/wiki/Glossary#store) from [event](https://github.com/zerobias/effector/wiki/Glossary#event), [effect](https://github.com/zerobias/effector/wiki/Glossary#effect) or object
 
