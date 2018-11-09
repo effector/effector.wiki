@@ -24,7 +24,7 @@ obj.bar.getState()
 
 ```js
 const event = createEvent('event')
-const store = restoreEvent(event, 'default')
+const store = restore(event, 'default')
 
 store.getState()
 // 'default'
