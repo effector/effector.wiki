@@ -48,6 +48,6 @@ Returns child gate which won't render if parent gate is closed
 
 ## Gate Properties
 
-### <a id='isOpen'></a>[`isOpen'](#isOpen)
+### <a id='isOpen'></a>[`isOpen`](#isOpen)
 
 <hr>
