@@ -25,14 +25,14 @@ class Gate<Props = {}> extends React.Component<Props, any> {
 
 ### Gate Properties
 
-- [isOpen](#isOpen)
-- [isTerminated](#isTerminated)
-- [open](#open)
-- [close](#close)
-- [status](#status)
-- [destructor](#destructor)
-- [current](#current)
-- [state](#state)
+- [`isOpen`](#isOpen)
+- [`isTerminated`](#isTerminated)
+- [`open`](#open)
+- [`close`](#close)
+- [`status`](#status)
+- [`destructor`](#destructor)
+- [`current`](#current)
+- [`state`](#state)
 
 ## Gate Methods
 
