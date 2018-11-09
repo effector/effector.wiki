@@ -8,16 +8,29 @@ function restore<E>(event: Event<E>, defaultState: E): Store<E>
 function restore<State>(obj: State): {[K in State]: Store<State[K]>>}
 ```
 
-#### Example
+#### Examples
 
 ```js
-const shape = restore({
+const obj = restore({
   foo: 'foo',
   bar: 0,
 })
 
-shape.foo.getState()
+obj.foo.getState()
 // 'foo'
-shape.bar.getState()
+obj.bar.getState()
 // 0
+```
+
+```js
+const event = createEvent('event')
+const store = restoreEvent(event, 'default')
+
+store.getState()
+// 'default'
+
+event('foo')
+
+store.getState()
+// 'foo'
 ```
