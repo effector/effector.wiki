@@ -160,7 +160,8 @@ type Store<State> = {
 
 *Domain* is a namespace for your events, stores and effects.
 
-It also provides extension point between event, store, effect and domain creation
+Domain can subscribe to event, effect, store or nested domain creation with `onCreateEvent`, `onCreateStore`, `onCreateEffect`, `onCreateDomain` methods.
+It is useful for logging or other side effects.
 
 ```typescript
 function createDomain(domainName?: string): Domain;
