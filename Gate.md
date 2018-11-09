@@ -36,4 +36,6 @@ class Gate<Props = {}> extends React.Component<Props, any> {
 
 ## Gate Methods
 
-### <a id='getState'></a>[`childGate(childName?)`](#getState)
+### <a id='childGate'></a>[`childGate(childName?)`](#childGate)
+
+<hr>
