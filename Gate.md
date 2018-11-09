@@ -21,15 +21,19 @@ class Gate<Props = {}> extends React.Component<Props, any> {
 
 ### Gate Methods
 
-- [childGate](#childGate)
+- [`childGate(childName?)`](#childGate)
 
 ### Gate Properties
 
-- isOpen
-- isTerminated
-- open
-- close
-- status
-- destructor
-- current
-- state
+- [isOpen](#isOpen)
+- [isTerminated](#isTerminated)
+- [open](#open)
+- [close](#close)
+- [status](#status)
+- [destructor](#destructor)
+- [current](#current)
+- [state](#state)
+
+## Gate Methods
+
+### <a id='getState'></a>[`childGate(childName?)`](#getState)
