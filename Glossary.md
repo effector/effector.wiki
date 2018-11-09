@@ -160,6 +160,8 @@ type Store<State> = {
 
 *Domain* is a namespace for your events, stores and effects.
 
+It also provides extension point between event, store, effect and domain creation
+
 ```typescript
 function createDomain(domainName?: string): Domain;
 ```
