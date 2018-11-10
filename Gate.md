@@ -42,12 +42,6 @@ Returns child gate which won't render if parent gate is closed
 
 #### Returns
 
-(`Gate<Next>`): Child gate
-
-<hr>
-
-## Gate Properties
-
-### <a id='isOpen'></a>[`isOpen`](#isOpen)
+(Gate): Child gate
 
 <hr>
