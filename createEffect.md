@@ -7,11 +7,13 @@ function createEffect<Params, Done, Fail>(effectName?: string): Effect<Params, D
 #### Examples
 
 ```js
-const getUser = domain.effect('get user').use((params) => {
-  return fetch(`https://example.com/get-user/${params.id}`).then(res => res.json())
-})
+const getUser = domain.effect('get user')
+  .use((params) => {
+    return fetch(`https://example.com/get-user/${params.id}`).then(res => res.json())
+  })
 
-const users = createStore([]).on(getUser.done, (state, {result: user, params}) => [...state, user])
+const users = createStore([])
+  .on(getUser.done, (state, {result: user, params}) => [...state, user])
 
 getUser.done.watch(({result, params}) => {
   console.log(params) // {id: 1}
