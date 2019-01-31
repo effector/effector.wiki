@@ -15,5 +15,6 @@ socket.onmessage = (msg) => onMessage(msg)
 
 const data = onMessage.map(msg => msg.data).map(JSON.parse)
 
+// Handle side effects
 data.watch(console.log)
 ```
