@@ -9,7 +9,8 @@ function createEffect<Params, Done, Fail>(effectName?: string): Effect<Params, D
 ```js
 const getUser = domain.effect('get user')
   .use((params) => {
-    return fetch(`https://example.com/get-user/${params.id}`).then(res => res.json())
+    return fetch(`https://example.com/get-user/${params.id}`)
+      .then(res => res.json())
   })
 
 const users = createStore([])
