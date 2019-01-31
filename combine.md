@@ -3,7 +3,12 @@
 Create a new store that emits the set of latest store values from all input stores
 
 ```typescript
-function combine<State, A, B, ...>(a: Store<A>, b: Store<B>, ..., f: (a: A, b: B, ...) => State): Store<State>
+function combine<State, A, B, ...>(
+  a: Store<A>, 
+  b: Store<B>, 
+  ..., 
+  f: (a: A, b: B, ...) => State
+): Store<State>
 ```
 
 #### Examples
