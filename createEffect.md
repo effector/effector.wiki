@@ -1,1 +1,1 @@
-`createEffect`
+# `createEffect(name?)`
