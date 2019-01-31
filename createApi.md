@@ -18,18 +18,15 @@ function createApi<
 
 ```js
 // Create store
-const form = createStore({firstName: '', lastName: ''}) // <-- Default state
+const playerPosition = createStore({x: 0, y: 0}) // <-- Default state
 
 // Attach events to store and create them
-const {updateFirstName, updateLastName} = createApi(form, {
-  updateFirstName(state, firstName) {
-    return {...state, firstName}
-  },
-  updateLastName(state, lastName) {
-    return {...state, lastName}
-  }
+
+const api = createApi(playerPosition, {
+  moveLeft: ({x, y}, n) => ({x, y+n),
+  moveRight: ({x, y}, n) => ({x, y-n),
 })
 
-updateFirstName('john')
-updateLastName('doe')
+moveLeft(10)
+moveRight(5)
 ```
