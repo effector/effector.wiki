@@ -7,15 +7,25 @@ function createStore<State>(defaultState: State): Store<State>
 #### Examples
 
 ```js
+// Create events
 const addTodo = createEvent()
 const clearTodos = createEvent()
-const todos = createStore([])
+
+// Create store
+const todos = createStore([]) // <-- Default state
 
 todos
+  // Add reducer
   .on(addTodo, (state, todo) => [...state, todo])
+  // Will reset store to default state when clearTodos is fired
   .reset(clearTodos)
 
-const selectedTodos = todos.map(todos => todos.filter(todo => !!todo.selected))
+// Create derived store
+const selectedTodos = todos.map(todos => {
+  // Filter array inside store
+  return todos.filter(todo => !!todo.selected)
+})
 
+// Handle side effects
 todos.watch(state => console.log(state))
 ```
