@@ -9,7 +9,7 @@ function createEffect<Params, Done, Fail>(effectName?: string): Effect<Params, D
 #### Examples
 
 ```js
-const getUser = domain.effect('get user')
+const getUser = createEffect('get user')
   .use((params) => {
     return fetch(`https://example.com/get-user/${params.id}`)
       .then(res => res.json())
