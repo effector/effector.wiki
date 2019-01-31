@@ -1,1 +1,1 @@
-# `createApi(api)`
+# `createApi(store, api)`
