@@ -17,7 +17,7 @@ function combine<State, A, B, ...>(
 const balance = createStore(0)
 const username = createStore('zerobias')
 
-const greeting = combine(counter, username, (balance, username) => {
+const greeting = combine(balance, username, (balance, username) => {
   return `Hello, ${username}. Your balance is ${balance}`
 })
 
