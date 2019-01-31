@@ -1,1 +1,1 @@
-# `createStore(state)`
+# `createStore(defaultState)`
