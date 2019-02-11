@@ -14,6 +14,8 @@
 - [`restore(event, defaultState)`](https://github.com/zerobias/effector/wiki/restore)
 - [`restore(effect, defaultState)`](https://github.com/zerobias/effector/wiki/restore)
 - [`restore(obj)`](https://github.com/zerobias/effector/wiki/restore)
+- [`forward({from, to})`](https://github.com/zerobias/effector/wiki/forward)
+- [`fromObservable(observable)`](https://github.com/zerobias/effector/wiki/fromObservable)
 
 ### Store API
 
