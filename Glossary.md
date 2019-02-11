@@ -126,9 +126,6 @@ function createStoreObject<State: {[key: string]: Store<any> | any}>(
 type Store<State> = {
  reset(event: Event<any> | Effect<any, any, any>): this;
  getState(): State;
- withProps<Props, R>(
-  fn: (state: State, props: Props) => R,
- ): (props: Props) => R;
  map<T>(fn: (_: State) => T): Store<T>;
  on<E>(
   event: Event<E> | Effect<E, any, any>,
@@ -149,7 +146,6 @@ type Store<State> = {
 
 - [`reset(event)`]() resets state to default when event occurs
 - [`getState()`]() returns current state
-- [`withProps(fn)`]()
 - [`map(fn)`]() creates computed store from previous state
 - [`on(event, handler)`]() calls [`reducer`](#reducer) on store when event occurs
 - [`watch(event, watcher)`]() calls [`watcher`](#watcher) when event occurs
