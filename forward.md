@@ -1,5 +1,7 @@
 # `forward({from, to})`
 
+Sends data from one entity to another
+
 ```ts
 function forward({from, to}: {
   from: Event<any> | Store<any>,
