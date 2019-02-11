@@ -15,6 +15,22 @@
 - [`restore(effect, defaultState)`](https://github.com/zerobias/effector/wiki/restore)
 - [`restore(obj)`](https://github.com/zerobias/effector/wiki/restore)
 
+### Store API
+
+- [`Store<State>`](https://github.com/zerobias/effector/wiki/Store)
+
+### Event API
+
+- [`Event<Payload>`](https://github.com/zerobias/effector/wiki/Event)
+
+### Effect API
+
+- [`Event<Payload, Done, Fail>`](https://github.com/zerobias/effector/wiki/Effect)
+
+### Domain API
+
+- [`Domain`](https://github.com/zerobias/effector/wiki/Domain)
+
 ## effector-react
 
 ### Top-Level Exports
