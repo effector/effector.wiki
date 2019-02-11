@@ -2,6 +2,10 @@
 
 Create an event containing all items from an Observable.
 
+```ts
+function fromObservable(observable: Observable<T>): Event<T>
+```
+
 #### Examples
 
 ```js
