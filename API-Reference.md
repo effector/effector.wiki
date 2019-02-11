@@ -40,7 +40,7 @@
 - [`createStoreConsumer(store)`](https://github.com/zerobias/effector/wiki/createStoreConsumer)
 - [`createComponent(store, render)`](https://github.com/zerobias/effector/wiki/createComponent)
 - [`createGate(name?)`](https://github.com/zerobias/effector/wiki/createGate)
-- [`useGate(GateComponent)`](https://github.com/zerobias/effector/wiki/useGate)
+- [`useGate(GateComponent, props)`](https://github.com/zerobias/effector/wiki/useGate)
 - [`useStore(store)`](https://github.com/zerobias/effector/wiki/useStore)
 
 ### Gate API
