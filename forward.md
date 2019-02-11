@@ -7,10 +7,21 @@ function forward({from, to}: {
 })
 ```
 
+#### Examples
+
 ```js
-import {forward} from 'effector'
-const unsubscribe = forward({
-  from: Event | Store,
-  to: Event | Store | Effect,
+import {forward, createEvent, createStore} from 'effector'
+const event = createEvent()
+const store = createStore('proxy')
+
+forward({
+  from: event,
+  to: store,
 })
+
+event(1)
+event(1)
+
+// output: 1
+store.watch(console.log)
 ```
