@@ -2,6 +2,8 @@
 
 Create an event containing all items from an Observable.
 
+#### Examples
+
 ```js
 import {interval} from 'rxjs'
 import {fromObservable} from 'effector'
