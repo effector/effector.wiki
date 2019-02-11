@@ -1,0 +1,1 @@
+# `useGate(GateComponent, props)`
