@@ -27,7 +27,7 @@
 
 ### Effect API
 
-- [`Event<Payload, Done, Fail>`](https://github.com/zerobias/effector/wiki/Effect)
+- [`Effect<Payload, Done, Fail>`](https://github.com/zerobias/effector/wiki/Effect)
 
 ### Domain API
 
