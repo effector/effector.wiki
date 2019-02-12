@@ -28,7 +28,7 @@ class Effect<Params, Done, Fail = Error> {
 }
 ```
 
-## Returns
+#### Returns
 
 (Future)
 
