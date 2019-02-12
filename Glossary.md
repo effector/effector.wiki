@@ -119,7 +119,7 @@ function createStoreObject<State: {[key: string]: Store<any> | any}>(
 ): Store<$ObjMap<State, <S>(field: Store<S> | S) => S>>
 ```
 
-- [`createStore(defaultStore)`]() creates new store
+- [`createStore(defaultState)`]() creates new store
 - [`createStoreObject(obj)`]() combines multiple stores into one
 
 ```typescript
@@ -128,19 +128,20 @@ type Store<State> = {
  getState(): State;
  map<T>(fn: (_: State) => T): Store<T>;
  on<E>(
-  event: Event<E> | Effect<E, any, any>,
+  event: Event<E> | Effect<E, any, any> | Store<E>,
   handler: (state: State, payload: E) => State | void,
  ): this;
+ off(event: Event<any> | Effect<any, any, any> | Store<any>): void;
  watch<E>(
   watcher: (state: State, payload: E, type: string) => any,
-  _: void,
  ): Subscription;
  watch<E>(
-  event: Event<E> | Effect<E, any, any>,
+  event: Event<E> | Effect<E, any, any> | Store<E>,
   watcher: (state: State, payload: E, type: string) => any,
  ): Subscription;
  thru<U>(fn: (store: Store<State>) => U): U;
- displayName?: string;
+ shortName: string;
+ defaultState: State;
 }
 ```
 
@@ -148,9 +149,11 @@ type Store<State> = {
 - [`getState()`]() returns current state
 - [`map(fn)`]() creates computed store from previous state
 - [`on(event, handler)`]() calls [`reducer`](#reducer) on store when event occurs
+- [`off(event)`]() disables [`reducer`](#reducer)
 - [`watch(event, watcher)`]() calls [`watcher`](#watcher) when event occurs
 - [`thru(fn)`]() calls function with this store
-- [`displayName`]() is used for debug
+- [`shortName`]() is used for debug
+- [`defaultState`]() is `createStore` first argument
 
 ## Domain
 
@@ -168,9 +171,9 @@ function createDomain(domainName?: string): Domain;
 
 ```typescript
 type Domain = {
- onCreateEvent(hook: (newEvent: Event<any>) => any): Subscription;
- onCreateEffect(hook: (newEffect: Effect<any, any, any>) => any): Subscription;
- onCreateStore(hook: (newStore: Store<any>) => any): Subscription;
+ onCreateEvent(hook: (newEvent: Event<unknown>) => any): Subscription;
+ onCreateEffect(hook: (newEffect: Effect<unknown, unknown, unknown>) => any): Subscription;
+ onCreateStore(hook: (newStore: Store<unknown>) => any): Subscription;
  onCreateDomain(hook: (newDomain: Domain) => any): Subscription;
  event<Payload>(name?: string): Event<Payload>;
  effect<Params, Done, Fail>(name?: string): Effect<Params, Done, Fail>;
