@@ -2,14 +2,14 @@
 
 ```typescript
 class Store<State> {
-  reset(event: Event<any> | Effect<any, any, any> | Store<any>): this;
+  reset(trigger: Event<any> | Effect<any, any, any> | Store<any>): this;
   getState(): State;
   map<T>(fn: (_: State) => T): Store<T>;
   on<E>(
     trigger: Event<E> | Effect<E, any, any> | Store<E>,
     handler: (state: State, payload: E) => State | void,
   ): this;
-  off(event: Event<any> | Effect<any, any, any> | Store<any>): void;
+  off(trigger: Event<any> | Effect<any, any, any> | Store<any>): void;
   watch<E>(
     watcher: (state: State, payload: E, type: string) => any,
   ): Subscription;
@@ -25,8 +25,13 @@ class Store<State> {
 
 ### Store Methods
 
-- [`reset(eventOrStore)`](#reset)
+- [`reset(trigger)`](#reset)
 - [`getState()`](#getState)
+- [`map(fn)`](#map)
+- [`on(trigger, handler)`](#on)
+- [`off(trigger)`](#off)
+- [`watch(trigger, watcher) | watch(watcher)`](#watch)
+- [`thru(fn)`](#thru)
 
 ### Store Properties
 
@@ -42,5 +47,15 @@ Resets store state when event occurs
 #### Returns
 
 (Store): Current store
+
+<hr>
+
+### <a id='getState'></a>[`getState()`](#getState)
+
+Returns current state of store
+
+#### Returns
+
+(State): Current state of store
 
 <hr>
