@@ -1,5 +1,8 @@
 # `Store<State>`
 
+*Store* is an object that holds the state tree.
+There can be multiple stores.
+
 ```typescript
 class Store<State> {
   reset(trigger: Event<any> | Effect<any, any, any> | Store<any>): this;
