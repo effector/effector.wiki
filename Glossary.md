@@ -13,14 +13,12 @@ function createEvent<E>(eventName?: string): Event<E>;
 - [`createEvent(eventName)`]() creates event
 
 ```typescript
-type Event<E> = {
- (payload: E): E;
- watch(watcher: (payload: E) => any): Subscription;
- map<T>(fn: (payload: E) => T): Event<T>;
- filter<T>(fn: (payload: E) => T | void): Event<T>;
- prepend<Before>(fn: (params: Before) => E): Event<Before>;
- to<T>(store: Store<T>, reducer: (state: T, payload: E) => T): Subscription;
- to(store: Store<E>): Subscription;
+type Event<Payload> = {
+ (payload: Payload): Payload;
+ watch(watcher: (payload: Payload) => any): Subscription;
+ map<T>(fn: (payload: Payload) => T): Event<T>;
+ filter<T>(fn: (payload: Payload) => T | void): Event<T>;
+ prepend<Before>(fn: (params: Before) => Payload): Event<Before>;
  getType(): string;
 }
 ```
@@ -30,8 +28,6 @@ type Event<E> = {
 - [`map(fn)`]()
 - [`filter(fn)`]()
 - [`prepend(fn)`]() creates new event that preprocesses payload before calling original event
-- [`to(store, reducer)`]()
-- [`to(store)`]()
 - [`getType()`]() returns event name
 
 ## Future
@@ -43,17 +39,10 @@ It is basically `Promise` with additional methods
 ```typescript
 class Future<Params, Done, Fail> extends Promise<Done> {
  args: Params;
- done(): Promise<{params: Params, result: Done}>;
- fail(): Promise<{params: Params, error: Fail}>;
  anyway(): Promise<void>;
- promise(): Promise<Done>;
  cache(): Done | void;
 }
 ```
-
-- [`done()`]() returns promise with `done` event (doesn't resolve if effect have `fail` state)
-- [`fail()`]() returns promise with `fail` event (doesn't resolve if effect have `done` state)
-- [`promise()`]() returns promise with both `done` (as resolved promise) and `fail` (as rejected promise) events
 
 ## Effect
 
@@ -88,11 +77,6 @@ type Effect<Params, Done, Fail = Error> = {
  };
  watch(watcher: (payload: Params) => any): Subscription;
  prepend<Before>(fn: (_: Before) => Params): Event<Before>;
- to<T>(
-  store: Store<T>,
-  reducer: (state: T, payload: Params) => T
- ): Subscription;
- to(store: Store<Params>): Subscription;
  getType(): string;
 }
 ```
@@ -101,8 +85,6 @@ type Effect<Params, Done, Fail = Error> = {
 - [`use(asyncFunction)`]() injects async function into effect (can be called multiple times)
 - [`watch(watcher)`]() listens to this effect and calls [`watcher`](#watcher)
 - [`prepend(fn)`]() creates new effect that preprocesses payload before calling original event
-- [`to(store, reducer)`]()
-- [`to(store)`]()
 - [`getType()`]() returns effect name
 
 ## Store
