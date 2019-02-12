@@ -62,3 +62,43 @@ Returns current state of store
 (State): Current state of store
 
 <hr>
+
+### <a id='map'></a>[`map(fn)`](#map)
+
+#### Returns
+
+(Store): New store
+
+<hr>
+
+### <a id='on'></a>[`on(trigger, handler)`](#on)
+
+#### Returns
+
+(Store): Current store
+
+<hr>
+
+### <a id='off'></a>[`off(trigger)`](#off)
+
+#### Returns
+
+(Store): Current store
+
+<hr>
+
+### <a id='watch'></a>[`watch(trigger, watcher) | watch(watcher)`](#watch)
+
+#### Returns
+
+(Subscription): Unsubscribe function
+
+<hr>
+
+### <a id='thru'></a>[`thru(fn)`](#thru)
+
+#### Returns
+
+(any)
+
+<hr>
