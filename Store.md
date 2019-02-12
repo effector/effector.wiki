@@ -1,0 +1,46 @@
+# `Store<State>`
+
+```typescript
+class Store<State> {
+  reset(event: Event<any> | Effect<any, any, any> | Store<any>): this;
+  getState(): State;
+  map<T>(fn: (_: State) => T): Store<T>;
+  on<E>(
+    trigger: Event<E> | Effect<E, any, any> | Store<E>,
+    handler: (state: State, payload: E) => State | void,
+  ): this;
+  off(event: Event<any> | Effect<any, any, any> | Store<any>): void;
+  watch<E>(
+    watcher: (state: State, payload: E, type: string) => any,
+  ): Subscription;
+  watch<E>(
+    trigger: Event<E> | Effect<E, any, any> | Store<E>,
+    watcher: (state: State, payload: E, type: string) => any,
+  ): Subscription;
+  thru<U>(fn: (store: Store<State>) => U): U;
+  shortName: string;
+  defaultState: State;
+}
+```
+
+### Store Methods
+
+- [`reset(eventOrStore)`](#reset)
+- [`getState()`](#getState)
+
+### Store Properties
+
+- [`shortName`](#shortName)
+- [`defaultState`](#defaultState)
+
+## Store Methods
+
+### <a id='reset'></a>[`reset(eventOrStore)`](#reset)
+
+Resets store state when event occurs
+
+#### Returns
+
+(Store): Current store
+
+<hr>
