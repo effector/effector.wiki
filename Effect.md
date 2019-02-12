@@ -1,5 +1,13 @@
 # `Effect<Params, Done, Fail>`
 
+*Effect* is a container for async function. 
+
+It can be safely used in place of the original async function.
+
+The only requirement for function:
+
+- __Should__ have zero or one argument
+
 ```typescript
 class Future<Params, Done, Fail> extends Promise<Done> {
   args: Params;
@@ -19,6 +27,10 @@ class Effect<Params, Done, Fail = Error> {
   prepend<Before>(fn: (_: Before) => Params): Event<Before>;
 }
 ```
+
+## Returns
+
+(Future)
 
 ### Effect Methods
 
