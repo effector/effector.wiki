@@ -124,7 +124,7 @@ function createStoreObject<State: {[key: string]: Store<any> | any}>(
 
 ```typescript
 type Store<State> = {
- reset(event: Event<any> | Effect<any, any, any>): this;
+ reset(event: Event<any> | Effect<any, any, any> | Store<any>): this;
  getState(): State;
  map<T>(fn: (_: State) => T): Store<T>;
  on<E>(
