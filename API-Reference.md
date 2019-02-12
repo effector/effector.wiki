@@ -27,7 +27,7 @@
 
 ### Effect API
 
-- [`Effect<Payload, Done, Fail>`](https://github.com/zerobias/effector/wiki/Effect)
+- [`Effect<Params, Done, Fail>`](https://github.com/zerobias/effector/wiki/Effect)
 
 ### Domain API
 
