@@ -34,9 +34,9 @@ class Effect<Params, Done, Fail = Error> {
 
 ### Effect Methods
 
+- [`use(fn)`](#use)
 - [`watch(watcher)`](#watch)
 - [`prepend(fn)`](#prepend)
-- [`use(fn)`](#use)
 
 ### Effect Properties
 
@@ -44,6 +44,14 @@ class Effect<Params, Done, Fail = Error> {
 - [`fail`](#fail)
 
 ## Effect Methods
+
+### <a id='use'></a>[`use(fn)`](#use)
+
+#### Returns
+
+(Effect): Current effect
+
+<hr>
 
 ### <a id='watch'></a>[`watch(watcher)`](#watch)
 
