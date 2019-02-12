@@ -124,19 +124,19 @@ function createStoreObject<State: {[key: string]: Store<any> | any}>(
 
 ```typescript
 type Store<State> = {
- reset(event: Event<any> | Effect<any, any, any> | Store<any>): this;
+ reset(trigger: Event<any> | Effect<any, any, any> | Store<any>): this;
  getState(): State;
  map<T>(fn: (_: State) => T): Store<T>;
  on<E>(
-  event: Event<E> | Effect<E, any, any> | Store<E>,
+  trigger: Event<E> | Effect<E, any, any> | Store<E>,
   handler: (state: State, payload: E) => State | void,
  ): this;
- off(event: Event<any> | Effect<any, any, any> | Store<any>): void;
+ off(trigger: Event<any> | Effect<any, any, any> | Store<any>): void;
  watch<E>(
   watcher: (state: State, payload: E, type: string) => any,
  ): Subscription;
  watch<E>(
-  event: Event<E> | Effect<E, any, any> | Store<E>,
+  trigger: Event<E> | Effect<E, any, any> | Store<E>,
   watcher: (state: State, payload: E, type: string) => any,
  ): Subscription;
  thru<U>(fn: (store: Store<State>) => U): U;
@@ -150,7 +150,7 @@ type Store<State> = {
 - [`map(fn)`]() creates computed store from previous state
 - [`on(event, handler)`]() calls [`reducer`](#reducer) on store when event occurs
 - [`off(event)`]() disables [`reducer`](#reducer)
-- [`watch(event, watcher)`]() calls [`watcher`](#watcher) when event occurs
+- [`watch(event, watcher) | watch(watcher)`]() calls [`watcher`](#watcher) when event occurs
 - [`thru(fn)`]() calls function with this store
 - [`shortName`]() is used for debug
 - [`defaultState`]() is `createStore` first argument
