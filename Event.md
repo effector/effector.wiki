@@ -1,5 +1,7 @@
 # `Event<Payload>`
 
+_Event_ is an intention to change state.
+
 ```typescript
 class Event<Payload> {
   (payload: Payload): Payload;
