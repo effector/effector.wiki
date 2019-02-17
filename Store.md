@@ -89,7 +89,7 @@ Returns current state of store
 
 ### <a id='watch'></a>[`watch(trigger, watcher) | watch(watcher)`](#watch)
 
-Run `watcher` only when `trigger` event triggered.
+Run `watcher` only when `trigger` event triggered. <br/>
 If `trigger` not passed, run `watcher` on each event that linked with store.
 
 #### Returns
@@ -98,27 +98,29 @@ If `trigger` not passed, run `watcher` on each event that linked with store.
 
 #### Example 1
 
-`.watch` trigger `watcher` when `foo` executed, because `foo` explicitly passed to `watch`.
+`.watch` trigger `watcher` when `foo` executed, because `foo` explicitly passed to `watch`. <br/>
+First argument of `watcher` is a state value, second is an event value.
 
 ```js
 const foo = createEvent('foo')
 const bar = createEvent('bar')
 
 const store = createStore(0)
-    .watch(foo, (value) => console.log(`triggered ${value}`))
+    .watch(foo, (storeValue, eventValue) => console.log(`triggered ${storeValue}, ${eventValue}`))
     
 foo(1)
 bar(2)
 foo(3)
+
 ```
 
 Output
 ```
-> triggered 0
-> triggered 0
+> triggered 0, 1
+> triggered 0, 3
 ```
 
-https://runkit.com/embed/elrstb0t0wn1
+https://runkit.com/embed/6j1bg5fsysa0
 
 #### Example 2
 
