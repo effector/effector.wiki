@@ -196,6 +196,37 @@ Output
 > triggered 0
 ```
 
+#### Example with Effect
+
+Effect is an Event with 2 events for `fail` and `done`.<br/>
+You can subscribe to triggering effect, fail event and done.
+
+```js
+const effect = createEffect()
+    .use((value) => new Promise(res => setTimeout(res, value, 200)))
+
+const store = createStore('initial')
+
+    store.watch(effect, (state, params) =>
+        console.log(`executed with ${params}`))
+    
+    store.watch(effect.done, (state, { params, result }) =>
+        console.log(`executed with ${params}, resolved with ${result}`))
+    
+    store.watch(effect.fail, (state, { params, result }) =>
+        console.log(`rejected with ${params}, resolved with ${result}`))
+
+effect(100)
+```
+
+Output
+```
+> executed with 100
+> executed with 100, resolved with 200
+```
+
+https://runkit.com/embed/ovnsqp9k9zoq
+
 <hr>
 
 ### <a id='thru'></a>[`thru(fn)`](#thru)
