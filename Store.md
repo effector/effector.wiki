@@ -45,7 +45,7 @@ class Store<State> {
 
 ### <a id='reset'></a>[`reset(eventOrStore)`](#reset)
 
-Resets store state when event occurs
+Resets store state to initial value when event occurs
 
 #### Returns
 
