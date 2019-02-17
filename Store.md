@@ -89,9 +89,110 @@ Returns current state of store
 
 ### <a id='watch'></a>[`watch(trigger, watcher) | watch(watcher)`](#watch)
 
+Run `watcher` only when `trigger` event triggered.
+If `trigger` not passed, run `watcher` on each event that linked with store.
+
 #### Returns
 
 (Subscription): Unsubscribe function
+
+#### Example 1
+
+`.watch` trigger `watcher` when `foo` executed, because `foo` explicitly passed to `watch`.
+
+```js
+const foo = createEvent('foo')
+const bar = createEvent('bar')
+
+const store = createStore(0)
+    .watch(foo, (value) => console.log(`triggered ${value}`))
+    
+foo(1)
+bar(2)
+foo(3)
+```
+
+Output
+```
+> triggered 0
+> triggered 0
+```
+
+https://runkit.com/embed/elrstb0t0wn1
+
+#### Example 2
+
+Here `.on(bar, ...)` changes the state between `foo` executes.
+But `.watch` reacts only on `foo` event
+
+```js
+const foo = createEvent('foo')
+const bar = createEvent('bar')
+
+const store = createStore(0)
+    .on(bar, (state, value) => value)
+    .watch(foo, (value) => console.log(`triggered ${value}`))
+    
+foo(1)
+bar(2)
+foo(3)
+```
+
+Output
+
+```
+> triggered 0
+> triggered 2
+```
+
+https://runkit.com/embed/74lmt29e1ei5
+
+#### Example 3
+
+Here `watch` reacts only on `incr` and `decr` because it explicitly used in `.on` calls. But not reacts on any other events.
+
+```js
+const incr = createEvent('foo')
+const decr = createEvent('bar')
+const another = createEvent('another')
+
+const store = createStore(0)
+    .on(incr, (state, value) => state + value)
+    .on(decr, (state, value) => state - value)
+    .watch((value) => console.log(`triggered ${value}`))
+
+another(100)
+incr(1) // 0 + 1 = 1
+incr(2) // 1 + 2 = 3
+decr(3) // 3 - 3 = 0
+another(200)
+```
+
+Output
+
+```
+> triggered 0
+> triggered 1
+> triggered 3
+> triggered 0
+```
+
+https://runkit.com/embed/1r2qo0nsockp
+
+#### Example 4
+
+`.watch` triggers `watcher` on first initialization
+
+```js
+const store = createStore(0)
+    .watch((value) => console.log(`triggered ${value}`))
+```
+
+Output
+
+```
+> triggered 0
+```
 
 <hr>
 
