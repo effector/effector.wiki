@@ -27,6 +27,6 @@ const api = createApi(playerPosition, {
   moveRight: ({x, y}, n) => ({x, y: y - n}),
 })
 
-moveLeft(10)
-moveRight(5)
+api.moveLeft(10)
+api.moveRight(5)
 ```
