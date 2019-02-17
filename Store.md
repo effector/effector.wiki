@@ -227,6 +227,54 @@ Output
 
 https://runkit.com/embed/ovnsqp9k9zoq
 
+#### Example with another Store
+
+One store can subscribe to updates of another store.
+
+```js
+const change = createEvent('change')
+
+const first = createStore(0)
+    .on(change, (state, value) => state + value)
+    
+const second = createStore(100)
+    .watch(first, (secondState, firstState) => console.log(secondState * firstState))
+
+// Change first store and trigger watch in second
+change(20)
+
+```
+
+Output
+
+```
+> 0
+> 2000
+```
+
+https://runkit.com/embed/eoiiqofdtchn
+
+#### Example with watcher
+
+Watcher receive third argument event name.
+
+```js
+const foo = createEvent('foo event')
+
+const store = createStore(0)
+    .watch(foo, (storeValue, eventValue, eventName) =>
+        console.log(`store: ${storeValue}, event: ${eventValue}, name: ${eventName}`))
+
+foo(1)
+```
+
+Output
+
+```
+> store: 0, event: 1, name: foo event
+```
+https://runkit.com/embed/lwo1u4m8yhz0
+
 <hr>
 
 ### <a id='thru'></a>[`thru(fn)`](#thru)
