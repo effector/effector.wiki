@@ -2,6 +2,8 @@
 
 Creates a [Gate](https://github.com/zerobias/effector/wiki/Gate).
 
+See [documentation](https://effector.now.sh/en/api/effector-react/createGate).
+
 ```typescript
 function createGate<Props>(name?: string): Gate<Props>
 ```
