@@ -2,6 +2,8 @@
 
 Creates render-prop store consumer.
 
+See [documentation](https://effector.now.sh/en/api/effector-react/createStoreConsumer).
+
 ### Example
 
 ```js
