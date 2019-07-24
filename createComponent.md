@@ -2,6 +2,8 @@
 
 Creates store-based React component.
 
+See [documentation](https://effector.now.sh/en/api/effector-react/createComponent).
+
 ```typescript
 function createComponent<Props, State>(
  store: Store<State>,
