@@ -1,5 +1,7 @@
 # `useGate(GateComponent, props)`
 
+See [documentation](https://effector.now.sh/en/api/effector-react/useGate).
+
 ```ts
 function useGate<Props>(GateComponent: Gate<Props>, props: Props): void
 ```
