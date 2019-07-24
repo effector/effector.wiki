@@ -1,5 +1,7 @@
 # `useStore(store)`
 
+See [documentation](https://effector.now.sh/en/api/effector-react/useStore).
+
 ```ts
 function useStore<State>(store: Store<State>): State
 ```
