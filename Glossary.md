@@ -1,1 +1,1 @@
-# Documentation moved to [separate site](https://effector.now.sh/docs/api/effector/effector)
+# Documentation moved to [separate site](https://effector.now.sh/docs/glossary)
