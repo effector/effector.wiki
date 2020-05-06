@@ -1,1 +1,1 @@
-# Documentation moved to [separate site](https://effector.now.sh/docs/api/effector/createApo)
+# Documentation moved to [separate site](https://effector.now.sh/docs/api/effector/createApi)
