@@ -1,2 +1,1 @@
-- [Glossary](https://github.com/zerobias/effector/wiki/Glossary)
-- [API Reference](https://github.com/zerobias/effector/wiki/API-Reference)
+# API Reference moved to separate [documentation site](https://effector.now.sh/docs/api/effector/effector)
