@@ -1,1 +1,1 @@
-# API Reference moved to separate [documentation site](https://effector.now.sh/docs/api/effector/effector)
+# API Reference moved to separate [documentation site](https://effector.now.sh/)
