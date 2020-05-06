@@ -1,1 +1,1 @@
-# Documentation moved to [separate site](https://effector.now.sh/docs/api/effector/createComponent)
+# Documentation moved to [separate site](https://effector.now.sh/docs/api/effector-react/createComponent)
