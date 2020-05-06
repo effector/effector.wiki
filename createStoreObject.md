@@ -1,1 +1,1 @@
-# `createStoreObject(objectShape)`
+# Documentation moved to [separate site](https://effector.now.sh/docs/api/effector/effector)
